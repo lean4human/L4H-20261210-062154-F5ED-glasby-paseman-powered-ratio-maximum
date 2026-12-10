@@ -24,6 +24,30 @@
           "value": "该公式给出每组固定参数下有限最大值的指数增长率及精确的首项系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The finite maximum includes r = 0 and r = m. Lean’s m = 0 case lies outside the eventual positive tail, and the real exponent (ℓ−2)/2 equals −1/2 at ℓ = 1.",
+        "correspondence": {
+          "conclusion": "The maximum divided by the stated A tends to 1 as m tends to infinity, as specified by footnote 1.",
+          "correspondence": "The frozen Lean definitions encode inclusive sums and maxima with Finset.range. Real coercions preserve the two real exponents, and Tendsto atTop (𝓝 1) encodes the quotient limit.",
+          "definitions": "The two powered sums define each ratio. Their finite set of values over all r from 0 through m defines the maximum, and A is the three-factor quantity printed in clause (d).",
+          "hypotheses": "A positive real a and a positive integer ℓ are fixed throughout the limit. The source sequence and asymptotic quotient are used for positive integer m.",
+          "reviewer": "site-review-fe7JCC45ViAwxnaT9DH8K71uNh9mMsb0LIKlpXdkisM",
+          "scope": "The target covers the complete pointwise clause (d). Clauses (a), (b) and (c) pose the separate questions of shape and peak location.",
+          "source_statement": "The frozen statement transcribes arXiv:2604.14639v1, §1 p. 2, Eq. (1.4), Conjecture 1.1(d), and footnote 1."
+        },
+        "dependencies": "The source correspondence uses Eq. (1.4), clause (d), and footnote 1. The frozen target imports Mathlib. The fixed TrureTuring theorem supplies a proof only at the solution stage.",
+        "domains": "The parameters range over positive real a and positive natural ℓ. Indices r and i are natural numbers with r ≤ m and i ≤ r.",
+        "evidence": {
+          "audit_sha256": "adf11fd1e2f3005b3a8ef0021cad2198cd20d90f0353817a32826bca97f89937",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aed46538099a967766166078d567faa5dcac94e9aa08c4ead5527ae56acfd538"
+        },
+        "nonvacuity": "The finite index set contains 0. The i = 0 term is 1 in the ratio denominator, and the normalization is positive for m > 0.",
+        "preparer": "site-publication-129e7d7192b2107a75eb8ac7f696cce014541fb1",
+        "reviewer": "site-review-fe7JCC45ViAwxnaT9DH8K71uNh9mMsb0LIKlpXdkisM",
+        "source_sha256": "b13fad73372b0d3150300282647c8263ba8d64b0c9fc5e0028c135ec6046327d",
+        "target_digest": "c24c38c161a90148e47fb135e69c04d9786428c208dddd68eae5726f7525394e"
+      },
       "source": {
         "authors": [
           "Seok Hyun Byun",
@@ -35,7 +59,7 @@
         "revision": "129e7d7192b2107a75eb8ac7f696cce014541fb1",
         "sha256": "b13fad73372b0d3150300282647c8263ba8d64b0c9fc5e0028c135ec6046327d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c24c38c161a90148e47fb135e69c04d9786428c208dddd68eae5726f7525394e"
     }
   }
