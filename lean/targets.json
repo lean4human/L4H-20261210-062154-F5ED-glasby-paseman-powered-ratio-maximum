@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062154-F5ED-glasby-paseman-powered-ratio-maximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a positive real number $a$ and a positive integer $\\ell$. For each positive integer $m$, consider the generalized Glasby–Paseman sequence\n\n$$R_{m,\\ell,a}(r)=\\frac{\\sum_{i=0}^{r}\\bigl(\\binom{m}{i}a^i\\bigr)^\\ell}{\\sum_{i=0}^{r}\\bigl(\\binom{r}{i}a^i\\bigr)^\\ell},\\qquad r=0,1,\\ldots,m.$$\n\nLet $M_{m,\\ell,a}=\\max_{r\\in\\{0,\\ldots,m\\}} R_{m,\\ell,a}(r)$. Show that\n\n$$\\lim_{m\\to\\infty}\\frac{M_{m,\\ell,a}}{A_{m,\\ell,a}}=1.$$\n\nHere $m$ tends to infinity through the positive integers, and\n\n$$A_{m,\\ell,a}=\\frac{\\sqrt{\\ell}}{\\sqrt{2\\pi m}}\\,\\frac{\\sqrt{1+2a}\\,(1+a)\\,a^{(\\ell-2)/2}}{(1+a)^\\ell-1}\\left(\\frac{1+2a}{1+a}\\right)^{(m+\\frac{1}{2})\\ell}.$$",
+          "title": "Generalized Glasby–Paseman Conjecture 1.1(d) on the asymptotic maximum",
+          "value": "The formula gives the exponential growth rate and the exact leading coefficient of the finite maximum for every fixed pair of parameters."
+        },
+        "zh": {
+          "statement": "固定正实数 $a$ 和正整数 $\\ell$。对每个正整数 $m$，考虑广义 Glasby–Paseman 数列\n\n$$R_{m,\\ell,a}(r)=\\frac{\\sum_{i=0}^{r}\\bigl(\\binom{m}{i}a^i\\bigr)^\\ell}{\\sum_{i=0}^{r}\\bigl(\\binom{r}{i}a^i\\bigr)^\\ell},\\qquad r=0,1,\\ldots,m.$$\n\n令 $M_{m,\\ell,a}=\\max_{r\\in\\{0,\\ldots,m\\}}R_{m,\\ell,a}(r)$。证明\n\n$$\\lim_{m\\to\\infty}\\frac{M_{m,\\ell,a}}{A_{m,\\ell,a}}=1.$$\n\n其中 $m$ 沿正整数趋于无穷，且\n\n$$A_{m,\\ell,a}=\\frac{\\sqrt{\\ell}}{\\sqrt{2\\pi m}}\\,\\frac{\\sqrt{1+2a}\\,(1+a)\\,a^{(\\ell-2)/2}}{(1+a)^\\ell-1}\\left(\\frac{1+2a}{1+a}\\right)^{(m+\\frac{1}{2})\\ell}.$$",
+          "title": "广义 Glasby–Paseman 猜想 1.1(d)：最大值的渐近公式",
+          "value": "该公式给出每组固定参数下有限最大值的指数增长率及精确的首项系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Seok Hyun Byun",
+          "Svetlana Poznanović"
+        ],
+        "locator": "§1, p. 2 (PDF p. 2), sequence (1.4), Conjecture 1.1(d), and footnote 1.",
+        "path": "README.md",
+        "prior_credit": "Byun and Poznanović posed the general asymptotic and proved the case ℓ = 2, a = 1 in Theorem 1.2(c). The cited TrureTuring declaration proves clause (d) for every fixed positive real a and positive natural ℓ.",
+        "revision": "129e7d7192b2107a75eb8ac7f696cce014541fb1",
+        "sha256": "b13fad73372b0d3150300282647c8263ba8d64b0c9fc5e0028c135ec6046327d"
+      },
+      "state": "preparing",
+      "target_digest": "c24c38c161a90148e47fb135e69c04d9786428c208dddd68eae5726f7525394e"
+    }
+  }
 }
