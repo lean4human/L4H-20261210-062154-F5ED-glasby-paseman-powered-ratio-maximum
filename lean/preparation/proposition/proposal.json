@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a positive real number $a$ and a positive integer $\\ell$. For each positive integer $m$, consider the generalized Glasby–Paseman sequence",
+      "id": "positive-parameters",
+      "lean_fragment": "  ∀ (a : ℝ), 0 < a → ∀ (l : ℕ), 0 < l →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$R_{m,\\ell,a}(r)=\\frac{\\sum_{i=0}^{r}\\bigl(\\binom{m}{i}a^i\\bigr)^\\ell}{\\sum_{i=0}^{r}\\bigl(\\binom{r}{i}a^i\\bigr)^\\ell},\\qquad r=0,1,\\ldots,m.$$",
+      "id": "powered-ratio",
+      "lean_fragment": "noncomputable def GlasbyPaseman.poweredRatio (a : ℝ) (l m r : ℕ) : ℝ :=\n  (∑ i ∈ range (r + 1), ((m.choose i : ℝ) * a ^ i) ^ l) /\n    ∑ i ∈ range (r + 1), ((r.choose i : ℝ) * a ^ i) ^ l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M_{m,\\ell,a}=\\max_{r\\in\\{0,\\ldots,m\\}} R_{m,\\ell,a}(r)$. Show that",
+      "id": "finite-maximum",
+      "lean_fragment": "noncomputable def GlasbyPaseman.maximumValue (a : ℝ) (l m : ℕ) : ℝ := by\n  classical\n  exact ((range (m + 1)).image (GlasbyPaseman.poweredRatio a l m)).max'\n    ((show (range (m + 1)).Nonempty from ⟨0, by simp⟩).image _)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $m$ tends to infinity through the positive integers, and\n\n$$A_{m,\\ell,a}=\\frac{\\sqrt{\\ell}}{\\sqrt{2\\pi m}}\\,\\frac{\\sqrt{1+2a}\\,(1+a)\\,a^{(\\ell-2)/2}}{(1+a)^\\ell-1}\\left(\\frac{1+2a}{1+a}\\right)^{(m+\\frac{1}{2})\\ell}.$$",
+      "id": "normalizing-expression",
+      "lean_fragment": "      (sqrt (l : ℝ) / sqrt (2 * π * m) *\n        (sqrt (1 + 2 * a) * (1 + a) * a ^ (((l : ℝ) - 2) / 2) /\n          ((1 + a) ^ l - 1)) *\n        ((1 + 2 * a) / (1 + a)) ^ (((m : ℝ) + 1 / 2) * (l : ℝ))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M_{m,\\ell,a}=\\max_{r\\in\\{0,\\ldots,m\\}} R_{m,\\ell,a}(r)$. Show that\n\n$$\\lim_{m\\to\\infty}\\frac{M_{m,\\ell,a}}{A_{m,\\ell,a}}=1.$$\n\nHere $m$ tends to infinity through the positive integers, and",
+      "id": "quotient-limit",
+      "lean_fragment": "    Tendsto (fun m : ℕ => GlasbyPaseman.maximumValue a l m /\n      (sqrt (l : ℝ) / sqrt (2 * π * m) *\n        (sqrt (1 + 2 * a) * (1 + a) * a ^ (((l : ℝ) - 2) / 2) /\n          ((1 + a) ^ l - 1)) *\n        ((1 + 2 * a) / (1 + a)) ^ (((m : ℝ) + 1 / 2) * (l : ℝ))))\n      atTop (𝓝 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-129e7d7192b2107a75eb8ac7f696cce014541fb1",
+  "reading": {
+    "en": {
+      "contribution": "The target records both complete summation bounds, the endpoint-inclusive maximum and the ratio-to-one limit with the exact normalization for every fixed parameter pair.",
+      "credit": "Seok Hyun Byun and Svetlana Poznanović posed the general asymptotic in Conjecture 1.1(d) and proved the case a = 1 and ℓ = 2 in Theorem 1.2(c). TrureTuring supplies the cited full Lean proof.",
+      "motivation": "Raising each weighted binomial term to a fixed positive integer power produces the two-parameter sequence of Eq. (1.4). Clause (d) asks for the leading asymptotic of its finite maximum.",
+      "statement": "Fix a positive real number $a$ and a positive integer $\\ell$. For each positive integer $m$, consider the generalized Glasby–Paseman sequence\n\n$$R_{m,\\ell,a}(r)=\\frac{\\sum_{i=0}^{r}\\bigl(\\binom{m}{i}a^i\\bigr)^\\ell}{\\sum_{i=0}^{r}\\bigl(\\binom{r}{i}a^i\\bigr)^\\ell},\\qquad r=0,1,\\ldots,m.$$\n\nLet $M_{m,\\ell,a}=\\max_{r\\in\\{0,\\ldots,m\\}} R_{m,\\ell,a}(r)$. Show that\n\n$$\\lim_{m\\to\\infty}\\frac{M_{m,\\ell,a}}{A_{m,\\ell,a}}=1.$$\n\nHere $m$ tends to infinity through the positive integers, and\n\n$$A_{m,\\ell,a}=\\frac{\\sqrt{\\ell}}{\\sqrt{2\\pi m}}\\,\\frac{\\sqrt{1+2a}\\,(1+a)\\,a^{(\\ell-2)/2}}{(1+a)^\\ell-1}\\left(\\frac{1+2a}{1+a}\\right)^{(m+\\frac{1}{2})\\ell}.$$",
+      "title": "Generalized Glasby–Paseman Conjecture 1.1(d) on the asymptotic maximum"
+    },
+    "zh": {
+      "contribution": "目标保留分子和分母的完整求和范围、包含两端的有限最大值，以及每组固定参数下以精确渐近式归一化后趋于 1 的商。",
+      "credit": "Seok Hyun Byun 与 Svetlana Poznanović 提出猜想 1.1(d)，并在定理 1.2(c) 证明 a = 1、ℓ = 2 的情形。所引 TrureTuring 声明给出完整范围的 Lean 证明。",
+      "motivation": "作者在公式 (1.4) 中将每个加权二项式项取正整数次幂后分别求和，得到含两个参数的广义数列。猜想 1.1(d) 求其有限最大值的首项渐近式。",
+      "statement": "固定正实数 $a$ 和正整数 $\\ell$。对每个正整数 $m$，考虑广义 Glasby–Paseman 数列\n\n$$R_{m,\\ell,a}(r)=\\frac{\\sum_{i=0}^{r}\\bigl(\\binom{m}{i}a^i\\bigr)^\\ell}{\\sum_{i=0}^{r}\\bigl(\\binom{r}{i}a^i\\bigr)^\\ell},\\qquad r=0,1,\\ldots,m.$$\n\n令 $M_{m,\\ell,a}=\\max_{r\\in\\{0,\\ldots,m\\}}R_{m,\\ell,a}(r)$。证明\n\n$$\\lim_{m\\to\\infty}\\frac{M_{m,\\ell,a}}{A_{m,\\ell,a}}=1.$$\n\n其中 $m$ 沿正整数趋于无穷，且\n\n$$A_{m,\\ell,a}=\\frac{\\sqrt{\\ell}}{\\sqrt{2\\pi m}}\\,\\frac{\\sqrt{1+2a}\\,(1+a)\\,a^{(\\ell-2)/2}}{(1+a)^\\ell-1}\\left(\\frac{1+2a}{1+a}\\right)^{(m+\\frac{1}{2})\\ell}.$$",
+      "title": "广义 Glasby–Paseman 猜想 1.1(d)：最大值的渐近公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062154-F5ED-glasby-paseman-powered-ratio-maximum",
+  "review_scope": {
+    "boundary_cases": "The finite maximum includes r = 0 and r = m. Lean’s m = 0 case lies outside the eventual positive tail, and the real exponent (ℓ−2)/2 equals −1/2 at ℓ = 1.",
+    "correspondence": {
+      "conclusion": "The maximum divided by the stated A tends to 1 as m tends to infinity, as specified by footnote 1.",
+      "correspondence": "The frozen Lean definitions encode inclusive sums and maxima with Finset.range. Real coercions preserve the two real exponents, and Tendsto atTop (𝓝 1) encodes the quotient limit.",
+      "definitions": "The two powered sums define each ratio. Their finite set of values over all r from 0 through m defines the maximum, and A is the three-factor quantity printed in clause (d).",
+      "hypotheses": "A positive real a and a positive integer ℓ are fixed throughout the limit. The source sequence and asymptotic quotient are used for positive integer m.",
+      "reviewer": "site-review-fe7JCC45ViAwxnaT9DH8K71uNh9mMsb0LIKlpXdkisM",
+      "scope": "The target covers the complete pointwise clause (d). Clauses (a), (b) and (c) pose the separate questions of shape and peak location.",
+      "source_statement": "The frozen statement transcribes arXiv:2604.14639v1, §1 p. 2, Eq. (1.4), Conjecture 1.1(d), and footnote 1."
+    },
+    "dependencies": "The source correspondence uses Eq. (1.4), clause (d), and footnote 1. The frozen target imports Mathlib. The fixed TrureTuring theorem supplies a proof only at the solution stage.",
+    "domains": "The parameters range over positive real a and positive natural ℓ. Indices r and i are natural numbers with r ≤ m and i ≤ r.",
+    "nonvacuity": "The finite index set contains 0. The i = 0 term is 1 in the ratio denominator, and the normalization is positive for m > 0.",
+    "preparer": "site-publication-129e7d7192b2107a75eb8ac7f696cce014541fb1",
+    "reviewer": "site-review-fe7JCC45ViAwxnaT9DH8K71uNh9mMsb0LIKlpXdkisM",
+    "source_sha256": "b13fad73372b0d3150300282647c8263ba8d64b0c9fc5e0028c135ec6046327d",
+    "target_digest": "c24c38c161a90148e47fb135e69c04d9786428c208dddd68eae5726f7525394e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Seok Hyun Byun",
+      "Svetlana Poznanović"
+    ],
+    "locator": "§1, p. 2 (PDF p. 2), sequence (1.4), Conjecture 1.1(d), and footnote 1.",
+    "path": "README.md",
+    "prior_credit": "Byun and Poznanović posed the general asymptotic and proved the case ℓ = 2, a = 1 in Theorem 1.2(c). The cited TrureTuring declaration proves clause (d) for every fixed positive real a and positive natural ℓ.",
+    "revision": "129e7d7192b2107a75eb8ac7f696cce014541fb1",
+    "sha256": "b13fad73372b0d3150300282647c8263ba8d64b0c9fc5e0028c135ec6046327d"
+  },
+  "source_digest": "b13fad73372b0d3150300282647c8263ba8d64b0c9fc5e0028c135ec6046327d",
+  "sources": {
+    "README.md": {
+      "sha256": "b13fad73372b0d3150300282647c8263ba8d64b0c9fc5e0028c135ec6046327d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Real Finset\nopen scoped BigOperators Topology\n\nnoncomputable def GlasbyPaseman.poweredRatio (a : ℝ) (l m r : ℕ) : ℝ :=\n  (∑ i ∈ range (r + 1), ((m.choose i : ℝ) * a ^ i) ^ l) /\n    ∑ i ∈ range (r + 1), ((r.choose i : ℝ) * a ^ i) ^ l\n\nnoncomputable def GlasbyPaseman.maximumValue (a : ℝ) (l m : ℕ) : ℝ := by\n  classical\n  exact ((range (m + 1)).image (GlasbyPaseman.poweredRatio a l m)).max'\n    ((show (range (m + 1)).Nonempty from ⟨0, by simp⟩).image _)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (a : ℝ), 0 < a → ∀ (l : ℕ), 0 < l →\n    Tendsto (fun m : ℕ => GlasbyPaseman.maximumValue a l m /\n      (sqrt (l : ℝ) / sqrt (2 * π * m) *\n        (sqrt (1 + 2 * a) * (1 + a) * a ^ (((l : ℝ) - 2) / 2) /\n          ((1 + a) ^ l - 1)) *\n        ((1 + 2 * a) / (1 + a)) ^ (((m : ℝ) + 1 / 2) * (l : ℝ))))\n      atTop (𝓝 1)\n",
+    "state": "preparing",
+    "target_digest": "c24c38c161a90148e47fb135e69c04d9786428c208dddd68eae5726f7525394e"
+  },
+  "target_id": "proposition"
+}

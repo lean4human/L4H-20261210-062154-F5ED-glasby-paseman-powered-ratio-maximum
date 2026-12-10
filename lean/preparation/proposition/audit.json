@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The hypothesis 0 < l includes l = 1. The natural-number index m has a row at 0, and the positive integers form an eventual subset of atTop.",
+      "clause": "positive-parameters",
+      "conclusion": "The universally quantified conclusion is the quotient limit for each fixed pair (a, ℓ). The function passed to Tendsto varies only m.",
+      "definitions": "Lean types a as ℝ and l as ℕ. The proof obligations 0 < a and 0 < l restrict those domains to the positive parameters of the source.",
+      "dependencies": "The typing and positivity of the parameters come from Eq. (1.4) and clause (d), and Lean uses these hypotheses directly in wishpool_target_prop.",
+      "hypotheses": "The two positivity hypotheses in Target are exactly the parameter restrictions of clause (d). The paper equips the sequence with one finite set of indices per positive m.",
+      "nonvacuity": "The parameter domain contains a = 1 and ℓ = 2. For this choice the paper constructs the sequence g_m and proves its maximum asymptotic.",
+      "quantifiers": "The sentence after Eq. (1.4) and clause (d) quantify over every positive real a and every positive integer ℓ, with each pair fixed before the limit over m.",
+      "scope_and_credit": "The general positive-real and positive-integer parameters are due to Byun and Poznanović. Their Theorem 1.2(c) treats a = 1 and ℓ = 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 0 both sums are 1. At r = m the rows agree term by term and the denominator is positive, so the ratio is also 1.",
+      "clause": "powered-ratio",
+      "conclusion": "The two powered sums are divided in the displayed order, giving the term R_{m,ℓ,a}(r) of Eq. (1.4) for every permissible r.",
+      "definitions": "Both Target sums use range (r + 1). The upper rows are respectively m and r, and in each term the real product choose times a^i is raised to the natural power l.",
+      "dependencies": "Lean uses Nat.choose with real coercions, natural powers on real products, and Finset.range for the inclusive upper bounds in the two sums.",
+      "hypotheses": "The intended positive real a and positive natural ℓ make every summand nonnegative. The maximum restricts evaluation of the ratio to r ≤ m.",
+      "nonvacuity": "The i = 0 summand of the denominator is 1 for every valid r. All other terms are nonnegative, hence the quotient has a positive denominator.",
+      "quantifiers": "For each positive m and every integer r between 0 and m, Eq. (1.4) uses all integer summation indices i from 0 through r in each sum.",
+      "scope_and_credit": "Eq. (1.4) is the authors’ two-parameter sequence. The binomial sum simplification in Eq. (1.5) is for a = 1 and ℓ = 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both 0 and m belong to the range. At m = 0 the range contains just 0. For positive m both endpoint ratios are 1.",
+      "clause": "finite-maximum",
+      "conclusion": "The Lean definition maximumValue implements the maximum value M in the conjecture. Multiple indices with the same largest value yield the same finite maximum.",
+      "definitions": "The image of range (m + 1) under poweredRatio is the finite set of ratio values. Applying max′ to that image yields its largest value.",
+      "dependencies": "The finite maximum uses the preceding poweredRatio definition and Mathlib’s finite image and max′ operations.",
+      "hypotheses": "The range is nonempty because it contains 0. The positive parameters ensure the ratio is defined on all of the selected indices.",
+      "nonvacuity": "The rendered formula ranges over at least one index, and the Lean proof of nonemptiness supplies the image of 0 to justify max′.",
+      "quantifiers": "For each m the target takes the maximum over the complete index set of integers 0 through m, with the outer parameters a and ℓ fixed.",
+      "scope_and_credit": "Clause (d) concerns the value of the maximum. The exact location and uniqueness of a maximizing index are the separate content of clause (c).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ℓ = 1 the cast to ℝ before subtraction yields exponent −1/2. For m = 0 the total real operations extend the expression at a single index outside the positive tail.",
+      "clause": "normalizing-expression",
+      "conclusion": "Target places the product of the three factors in the denominator of the normalized maximum. Its square roots, powers, parentheses and real casts agree with the displayed constant of (d).",
+      "definitions": "The three factors are √ℓ/√(2πm), √(1+2a)(1+a)a^((ℓ−2)/2)/((1+a)^ℓ−1), and the real power of (1+2a)/(1+a) by (m+1/2)ℓ.",
+      "dependencies": "The exponent on a and the final exponential factor are real in Target. The natural power in (1+a)^ℓ uses the positive integer l.",
+      "hypotheses": "For positive m, a and ℓ, the square-root denominator √(2πm) and (1+a)^ℓ−1 are positive. Both real exponentiations have positive bases.",
+      "nonvacuity": "At a = 1 and ℓ = 2 the formula reduces to √3 (3/2)^(2m) / √(πm). Its reciprocal gives the multiplier in Eq. (1.6).",
+      "quantifiers": "For each fixed positive pair (a, ℓ), the expression A_{m,ℓ,a} is evaluated at each positive integer m before taking the limit.",
+      "scope_and_credit": "The full normalization is the displayed formula of Conjecture 1.1(d). Eq. (1.6) is the normalization specialized to a = 1 and ℓ = 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive integers give the same atTop tail as the naturals for this limit, so the value of the total Lean expression at m = 0 is immaterial.",
+      "clause": "quotient-limit",
+      "conclusion": "Footnote 1 specifies the quotient in the direction maximum divided by the asymptotic expression, tending to 1. The Lean statement and both translations use exactly this direction.",
+      "definitions": "The limit uses the finite maximum as numerator and the complete asymptotic expression as denominator. Lean expresses this with Tendsto atTop (𝓝 1).",
+      "dependencies": "The limit depends on the ratio, its finite maximum and all three normalization factors. The target uses Mathlib’s filter formulation of the real limit.",
+      "hypotheses": "The parameter positivity assumptions and the eventual inequality m > 0 ensure that the displayed normalization is positive throughout the relevant tail.",
+      "nonvacuity": "The limiting filter atTop on ℕ is nontrivial and ranges over unbounded m. For each positive m the finite nonempty maximum and positive A give a meaningful quotient.",
+      "quantifiers": "After a and ℓ are universally quantified and fixed, the only variable tending to infinity is m, along the positive natural-number tail.",
+      "scope_and_credit": "The paper poses the full pointwise asymptotic in clause (d) and proves the a = 1, ℓ = 2 case. The fixed TrureTuring theorem proves (d) for all its parameters.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aed46538099a967766166078d567faa5dcac94e9aa08c4ead5527ae56acfd538",
+  "repository": "lean4human/L4H-20261210-062154-F5ED-glasby-paseman-powered-ratio-maximum",
+  "reviewer_operation": "site-review-fe7JCC45ViAwxnaT9DH8K71uNh9mMsb0LIKlpXdkisM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the full sentence after Eq. (1.4), the two powered sums, the full index range, the three normalization factors of Conjecture 1.1(d) and the ratio-to-one definition in footnote 1 with the frozen manuscript and Lean. Every parameter restriction and mathematical obligation in clause (d) is represented. The authors separately pose clauses (a) to (c), and v1 proves the special case a = 1, ℓ = 2 in Theorem 1.2(c).",
+  "source_digest": "b13fad73372b0d3150300282647c8263ba8d64b0c9fc5e0028c135ec6046327d",
+  "target_id": "proposition"
+}
